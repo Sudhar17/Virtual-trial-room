@@ -1,0 +1,28 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Results • Virtual Trial Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Your measurements</h2>
+    <div class="cards">
+      <div class="card"><div class="kpi">{{ measurements.chest }}<span>cm</span></div><div class="label">Chest</div></div>
+      <div class="card"><div class="kpi">{{ measurements.waist }}<span>cm</span></div><div class="label">Waist</div></div>
+      <div class="card"><div class="kpi">{{ measurements.hip }}<span>cm</span></div><div class="label">Hip</div></div>
+    </div>
+    <div class="thumbs">
+      <figure><img src="{{ url_for('static', filename='../uploads/' + front) }}" alt="Front image"><figcaption>Front</figcaption></figure>
+      <figure><img src="{{ url_for('static', filename='../uploads/' + side) }}" alt="Side image"><figcaption>Side</figcaption></figure>
+    </div>
+    <div class="actions">
+      <a href="{{ url_for('fit_route') }}" class="btn-primary">Step 2: Check your brand fit</a>
+      <a href="{{ url_for('measure_route') }}" class="btn-secondary">Measure again</a>
+    </div>
+  </div>
+</body>
+</html>

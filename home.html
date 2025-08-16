@@ -1,0 +1,20 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Trial Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container narrow">
+    <h1>Virtual Trial Room</h1>
+    <p class="muted">Two quick steps to get your best fit.</p>
+    <ol class="steps">
+      <li><a href="{{ url_for('measure_route') }}">Measure your body</a> (upload front & side images, enter height)</li>
+      <li><a href="{{ url_for('fit_route') }}">Check brand/size fit</a> using your latest measurements</li>
+    </ol>
+  </div>
+</body>
+</html>

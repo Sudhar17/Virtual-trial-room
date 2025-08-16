@@ -1,0 +1,69 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fit • Virtual Trial Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h2>Step 2: Brand/Size Fit</h2>
+    <form method="post" action="{{ url_for('fit_route') }}" class="form-grid">
+      <div class="input-field">
+        <label for="brand">Brand</label>
+        <select id="brand" name="brand" required>
+          <option value="" disabled selected>Select brand</option>
+          <option value="1.0">H & M</option>
+          <option value="2.0">ZARA</option>
+          <option value="3.0">Calvin Klein</option>
+          <option value="4.0">Lee Cooper</option>
+          <option value="5.0">Levi's</option>
+          <option value="6.0">Flying Machine</option>
+          <option value="7.0">Tommy Hilfiger</option>
+          <option value="8.0">GAP</option>
+          <option value="9.0">Adidas</option>
+          <option value="10.0">Nike</option>
+        </select>
+      </div>
+
+      <div class="input-field">
+        <label for="garment">Garment Type</label>
+        <select id="garment" name="garment" required>
+          <option value="" disabled selected>Select type</option>
+          <option value="101.0">T-Shirt</option>
+          <option value="102.0">Shirt</option>
+          <option value="201.0">Jeans</option>
+          <option value="202.0">Trousers</option>
+        </select>
+      </div>
+
+      <div class="input-field">
+        <label for="gender">Gender</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select gender</option>
+          <option value="1.0">Male</option>
+          <option value="2.0">Female</option>
+        </select>
+      </div>
+
+      <div class="input-field">
+        <label for="size">Size</label>
+        <select id="size" name="size" required>
+          <option value="" disabled selected>Select size</option>
+          <option value="1.0">XS</option>
+          <option value="2.0">S</option>
+          <option value="3.0">M</option>
+          <option value="4.0">L</option>
+          <option value="5.0">XL</option>
+          <option value="6.0">XXL</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-primary">Check Fit</button>
+    </form>
+    <p class="muted small">Tip: run the measurement step first for personalized fit.</p>
+  </div>
+</body>
+</html>

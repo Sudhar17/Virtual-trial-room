@@ -1,0 +1,51 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measure • Virtual Trial Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    function previewImage(input, targetId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const img = document.getElementById(targetId);
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <h2>Step 1: Measure your body</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-wrap">
+          {% for cat, msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    <form method="post" action="{{ url_for('measure_route') }}" enctype="multipart/form-data" class="form-grid">
+      <div class="input-field">
+        <label for="file1">Front-facing image</label>
+        <input type="file" id="file1" name="file1" accept="image/*" required onchange="previewImage(this,'prev1')">
+        <img id="prev1" class="preview" style="display:none" alt="Front preview">
+        <p class="hint">Stand straight against a plain background. Good lighting helps.</p>
+      </div>
+      <div class="input-field">
+        <label for="file2">Side-facing image</label>
+        <input type="file" id="file2" name="file2" accept="image/*" required onchange="previewImage(this,'prev2')">
+        <img id="prev2" class="preview" style="display:none" alt="Side preview">
+      </div>
+      <div class="input-field">
+        <label for="height">Height (cm)</label>
+        <input type="number" id="height" name="height" inputmode="decimal" min="120" max="220" step="0.1" placeholder="e.g., 165" required>
+      </div>
+      <button type="submit" class="btn-primary">Measure</button>
+    </form>
+  </div>
+</body>
+</html>
